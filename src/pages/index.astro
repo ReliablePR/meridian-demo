@@ -4,12 +4,19 @@ import Cta from "@/components/cta.astro";
 import Features from "@/components/features.astro";
 import Hero from "@/components/hero.astro";
 import Logos from "@/components/logos.astro";
+import VideoShowcase from "@/components/videoshowcase.astro";
 import Layout from "@/layouts/Layout.astro";
 ---
 
 <Layout title="">
+  <!-- Hero is full-bleed (outside Container) for that cinematic edge-to-edge feel -->
+  <Hero />
+
+  <!-- Video showcase right after hero — keeps the "premium" vibe going -->
+  <VideoShowcase />
+
+  <!-- Rest stays inside Container for normal page width -->
   <Container>
-    <Hero />
     <Features />
     <Logos />
     <Cta />

@@ -1,0 +1,227 @@
+---
+import MeridianLayout from "@/layouts/MeridianLayout.astro";
+
+// Project data — single source of truth. Adding a project = adding an entry here.
+const projects = {
+  "vega-tower": {
+    name: "Vega Tower",
+    category: "Commercial · Mixed-Use",
+    year: "2025",
+    location: "LoDo, Denver",
+    sqft: "480,000",
+    duration: "26 months",
+    client: "Vega Holdings",
+    image: "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=2400&q=90&auto=format&fit=crop",
+    summary: "42-story mixed-use tower anchoring Lower Downtown Denver's reimagined skyline.",
+    details: [
+      "Ground floor: 28,000 sq ft of retail + 6,000 sq ft restaurant space",
+      "Floors 2-12: Class A office (320,000 sq ft total)",
+      "Floors 13-42: 240 residential units (studios, 1BR, 2BR, penthouses)",
+      "LEED Platinum certified. 30% energy reduction over baseline.",
+      "Delivered 4 weeks ahead of schedule, 2.1% under budget."
+    ],
+    nextSlug: "front-range-logistics"
+  },
+  "front-range-logistics": {
+    name: "Front Range Logistics",
+    category: "Industrial",
+    year: "2024",
+    location: "Commerce City, CO",
+    sqft: "220,000",
+    duration: "11 months",
+    client: "Front Range Logistics Inc.",
+    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=2400&q=90&auto=format&fit=crop",
+    summary: "Distribution warehouse with cross-dock loading and integrated office.",
+    details: [
+      "220,000 sq ft warehouse + 18,000 sq ft Class A office",
+      "42 dock-high doors, 6 grade-level doors",
+      "36-foot clear height for high-cube racking",
+      "ESFR sprinkler system, LED throughout, 200kW rooftop solar",
+      "Designed for 24/7 operations with redundant power feeds."
+    ],
+    nextSlug: "the-henley"
+  },
+  "the-henley": {
+    name: "The Henley",
+    category: "Residential",
+    year: "2024",
+    location: "Cherry Creek, Denver",
+    sqft: "62,000",
+    duration: "14 months",
+    client: "Henley Development Group",
+    image: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=2400&q=90&auto=format&fit=crop",
+    summary: "28 luxury townhomes blending modern architecture with neighborhood-scale warmth.",
+    details: [
+      "28 four-story townhomes ranging 2,100 to 3,400 sq ft",
+      "Private rooftop terraces with skyline views",
+      "Smart home integration: Lutron, Sonos, EV-ready garages",
+      "Custom millwork and stone selections per buyer",
+      "Sold out within 90 days of listing."
+    ],
+    nextSlug: "civic-center-west"
+  },
+  "civic-center-west": {
+    name: "Civic Center West",
+    category: "Civic · Restoration",
+    year: "2023",
+    location: "Civic Center, Denver",
+    sqft: "85,000",
+    duration: "22 months",
+    client: "City and County of Denver",
+    image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=90&auto=format&fit=crop",
+    summary: "Heritage restoration and expansion of a 1922 civic landmark.",
+    details: [
+      "65,000 sq ft historic structure fully restored to original detail",
+      "20,000 sq ft modern addition seamlessly integrated",
+      "Seismic retrofit to current code without altering façade",
+      "All work coordinated with Denver Landmark Preservation Commission",
+      "Reopened to the public April 2023, attendance up 340%."
+    ],
+    nextSlug: "hotel-meridian"
+  },
+  "hotel-meridian": {
+    name: "Hotel Meridian",
+    category: "Hospitality",
+    year: "2025",
+    location: "RiNo District, Denver",
+    sqft: "140,000",
+    duration: "19 months",
+    client: "Meridian Hospitality Group",
+    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=2400&q=90&auto=format&fit=crop",
+    summary: "Ground-up 168-key boutique hotel in Denver's RiNo arts district.",
+    details: [
+      "168 rooms across 8 floors, including 12 suites and 2 penthouses",
+      "Ground floor restaurant, café, and curated retail",
+      "Rooftop bar with 360° city + mountain views",
+      "Custom finishes by Denver-based artists and craftspeople",
+      "Opened on schedule, fully booked first three months."
+    ],
+    nextSlug: "vega-tower"
+  }
+};
+
+// Static path generation — Astro builds one HTML page per project at build time
+export function getStaticPaths() {
+  return [
+    { params: { slug: "vega-tower" } },
+    { params: { slug: "front-range-logistics" } },
+    { params: { slug: "the-henley" } },
+    { params: { slug: "civic-center-west" } },
+    { params: { slug: "hotel-meridian" } }
+  ];
+}
+
+const { slug } = Astro.params;
+const p = projects[slug as keyof typeof projects];
+const next = projects[p.nextSlug as keyof typeof projects];
+---
+
+<MeridianLayout title={`${p.name} — Meridian Build Co.`}>
+  <!-- Top nav (same as home, simplified) -->
+  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-stone-950/60 border-b border-stone-800/50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="/meridian/" class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-orange-500 rotate-45"></div>
+        <span class="font-display text-2xl font-bold tracking-tighter">MERIDIAN</span>
+      </a>
+      <a href="/meridian/" class="text-stone-400 hover:text-white transition-colors text-sm uppercase tracking-widest">
+        ← Back to home
+      </a>
+    </div>
+  </nav>
+
+  <!-- Project hero -->
+  <section class="relative h-[80vh] min-h-[600px] w-full overflow-hidden">
+    <img src={p.image} alt={p.name} class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-b from-stone-950/70 via-stone-950/30 to-stone-950"></div>
+    <div class="relative z-10 h-full flex flex-col justify-end pb-16 px-6 max-w-7xl mx-auto">
+      <p class="text-orange-500 text-xs md:text-sm uppercase tracking-[0.4em] mb-4 font-mono">
+        {p.category} · {p.year}
+      </p>
+      <h1 class="font-display text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.9] uppercase">
+        {p.name}
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg md:text-xl text-stone-300 font-light leading-relaxed">
+        {p.summary}
+      </p>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0 h-2 bg-orange-500 z-20"></div>
+  </section>
+
+  <!-- Spec strip -->
+  <section class="py-12 border-b border-stone-800 bg-stone-950">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+      {[
+        { label: "Location", value: p.location },
+        { label: "Square footage", value: p.sqft },
+        { label: "Build duration", value: p.duration },
+        { label: "Client", value: p.client }
+      ].map(({ label, value }) => (
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-stone-500 mb-2">{label}</p>
+          <p class="font-display text-2xl md:text-3xl font-bold text-white">{value}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Project details -->
+  <section class="py-32 px-6">
+    <div class="max-w-4xl mx-auto reveal">
+      <p class="font-mono text-sm uppercase tracking-[0.4em] mb-6 text-orange-500">// Scope</p>
+      <h2 class="font-display text-5xl md:text-6xl font-bold uppercase leading-[0.9] mb-12">
+        What we delivered.
+      </h2>
+      <ul class="space-y-6">
+        {p.details.map((d) => (
+          <li class="flex gap-6 items-start text-lg text-stone-300 leading-relaxed">
+            <span class="text-orange-500 font-mono shrink-0 mt-1">→</span>
+            <span>{d}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA + next project -->
+  <section class="py-32 px-6 bg-orange-500 text-stone-950">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.4em] mb-4">// Start Your Project</p>
+        <h2 class="font-display text-5xl md:text-7xl font-bold uppercase leading-[0.9] mb-6">
+          Building<br/>something<br/>similar?
+        </h2>
+        <p class="text-lg max-w-md mb-8 text-stone-950/80">
+          Tell us about your project. We'll respond within 24 hours.
+        </p>
+        <a href="/meridian/#contact" class="inline-block bg-stone-950 text-white px-10 py-5 font-bold uppercase tracking-widest text-sm hover:bg-stone-800 transition-colors">
+          Start the conversation →
+        </a>
+      </div>
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.4em] mb-4">// Next Project</p>
+        <a href={`/meridian/projects/${p.nextSlug}/`} class="block group">
+          <div class="relative overflow-hidden aspect-[4/3] mb-4">
+            <img src={next.image} alt={next.name} class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
+          </div>
+          <h3 class="font-display text-3xl md:text-4xl font-bold uppercase group-hover:underline">
+            {next.name} →
+          </h3>
+          <p class="font-mono text-sm uppercase tracking-widest mt-1 text-stone-950/70">{next.category}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (compact) -->
+  <footer class="bg-stone-950 border-t border-stone-800 py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-6 text-stone-500 text-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 bg-orange-500 rotate-45"></div>
+        <span class="font-display text-lg font-bold tracking-tighter text-white">MERIDIAN</span>
+      </div>
+      <p>© 2026 Meridian Build Co. — All rights reserved.</p>
+      <p class="font-mono uppercase tracking-widest text-xs">Built on Astro · Hosted on Cloudflare</p>
+    </div>
+  </footer>
+</MeridianLayout>

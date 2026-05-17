@@ -4,66 +4,96 @@ import { Icon } from "astro-icon/components";
 
 const features = [
   {
-    title: "Bring Your Own Framework",
+    title: "Public Relations",
     description:
-      "Build your site using React, Svelte, Vue, Preact, web components, or just plain ol' HTML + JavaScript.",
-    icon: "bx:bxs-briefcase",
+      "Earned media placements, press releases, crisis comms, and media relations. Get featured in outlets that move the needle.",
+    icon: "bx:bxs-news",
   },
   {
-    title: "100% Static HTML, No JS",
+    title: "Social Media Management",
     description:
-      "Astro renders your entire page to static HTML, removing all JavaScript from your final build by default.",
-    icon: "bx:bxs-window-alt",
+      "End-to-end content creation, scheduling, community management, and growth strategy across every platform that matters.",
+    icon: "bx:bxs-share-alt",
   },
   {
-    title: "On-Demand Components",
+    title: "Paid Advertising",
     description:
-      "Need some JS? Astro can automatically hydrate interactive components when they become visible on the page.  ",
-    icon: "bx:bxs-data",
+      "Meta, Google, and Performance Max campaigns built to convert. We test, measure, and scale what works.",
+    icon: "bx:bxs-bar-chart-alt-2",
   },
   {
-    title: "Broad Integration",
+    title: "Branding & Design",
     description:
-      "Astro supports TypeScript, Scoped CSS, CSS Modules, Sass, Tailwind, Markdown, MDX, and any other npm packages.",
-    icon: "bx:bxs-bot",
+      "Identity systems, visual design, and brand strategy that actually differentiate. Not another generic logo pack.",
+    icon: "bx:bxs-paint",
   },
   {
-    title: "SEO Enabled",
+    title: "Website Design + SEO",
     description:
-      "Automatic sitemaps, RSS feeds, pagination and collections take the pain out of SEO and syndication. It just works!",
-    icon: "bx:bxs-file-find",
+      "Fast, conversion-focused sites built with modern tools. Lighthouse 100, Core Web Vitals green, designed to rank.",
+    icon: "bx:bxs-rocket",
   },
   {
-    title: "Community",
+    title: "Email Marketing",
     description:
-      "Astro is an open source project powered by hundreds of contributors making thousands of individual contributions.",
-    icon: "bx:bxs-user",
+      "Automated sequences, lifecycle flows, and broadcast campaigns. Turn one-time buyers into lifetime customers.",
+    icon: "bx:bxs-envelope",
   },
 ];
 ---
 
-<div class="mt-16 md:mt-0">
-  <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">
-    Everything you need to start a website
-  </h2>
-  <p class="text-lg mt-4 text-slate-600">
-    Astro comes batteries included. It takes the best parts of state-of-the-art
-    tools and adds its own innovations.
-  </p>
-</div>
+<section id="features" class="py-32">
+  <div class="text-center mb-20 reveal-on-scroll">
+    <p class="text-sm uppercase tracking-[0.3em] text-purple-600 mb-4 font-medium">
+      Our Services
+    </p>
+    <h2 class="text-5xl md:text-6xl font-bold tracking-tighter mb-6 max-w-3xl mx-auto">
+      Everything a brand needs to <em class="not-italic bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">actually grow</em>
+    </h2>
+    <p class="text-xl text-slate-600 max-w-2xl mx-auto font-light">
+      Six services. One integrated team. No silos, no handoffs, no excuses.
+    </p>
+  </div>
 
-<div class="grid sm:grid-cols-2 md:grid-cols-3 mt-16 gap-16">
-  {
-    features.map((item) => (
-      <div class="flex gap-4 items-start">
-        <div class="mt-1 bg-black rounded-full  p-2 w-8 h-8 shrink-0">
-          <Icon class="text-white" name={item.icon} />
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    {
+      features.map((item, i) => (
+        <div
+          class="reveal-on-scroll group p-8 rounded-2xl bg-white border border-slate-100 hover:border-purple-200 hover:shadow-2xl hover:shadow-purple-100 hover:-translate-y-2 transition-all duration-500"
+          style={`transition-delay: ${i * 50}ms`}>
+          <div class="mb-6 bg-gradient-to-br from-pink-500 to-purple-600 rounded-2xl p-4 w-16 h-16 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+            <Icon class="text-white w-8 h-8" name={item.icon} />
+          </div>
+          <h3 class="font-bold text-2xl mb-3 group-hover:text-purple-700 transition-colors duration-300">{item.title}</h3>
+          <p class="text-slate-600 leading-relaxed">{item.description}</p>
         </div>
-        <div>
-          <h3 class="font-semibold text-lg">{item.title}</h3>{" "}
-          <p class="text-slate-500 mt-2 leading-relaxed">{item.description}</p>
-        </div>
-      </div>
-    ))
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+  });
+</script>
+
+<style>
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
   }
-</div>
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
